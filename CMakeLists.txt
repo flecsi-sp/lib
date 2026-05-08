@@ -167,6 +167,7 @@ if(ENABLE_LIBRARY)
 
   include(GNUInstallDirs)
   include(FleCSI-SP/exodusii)
+  include(FleCSI-SP/vtk)
 
   #----------------------------------------------------------------------------#
   # Add library.
@@ -194,6 +195,9 @@ if(ENABLE_LIBRARY)
 
   if(ENABLE_EXODUSII)
     flecsi_sp_enable_exodusii(FleCSI-SP)
+  endif()
+  if(ENABLE_VTK)
+    flecsi_sp_enable_vtk(FleCSI-SP)
   endif()
 
   if(ENABLE_WARNINGS)
