@@ -1,11 +1,11 @@
-#ifndef FLSP_UNSTRUCTURED_MODELS_HH
-#define FLSP_UNSTRUCTURED_MODELS_HH
+#ifndef FLSP_MODELS_HH
+#define FLSP_MODELS_HH
 
-#include "flsp/unstructured/util/common.hh"
+#include "../util/common.hh"
 
 #include <cstddef>
 
-namespace flsp::unstructured::io {
+namespace flsp::io {
 
 /*!
   The shape type can be used to capture individual entity types, e.g., for
@@ -463,6 +463,6 @@ create_cell_entities(std::tuple<util::gid, util::id, util::id> const & cid,
   return std::make_pair(std::move(entities), std::move(a2a));
 } // create_cell_entities
 
-} // namespace flsp::unstructured::io
+} // namespace flsp::io
 
-#endif // FLSP_UNSTRUCTURED_MODELS_HH
+#endif // FLSP_MODELS_HH

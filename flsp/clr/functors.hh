@@ -1,11 +1,11 @@
-#ifndef FLSP_UNSTRUCTURED_CLR_CORE_FUNCTORS_HH
-#define FLSP_UNSTRUCTURED_CLR_CORE_FUNCTORS_HH
+#ifndef FLSP_CLR_FUNCTORS_HH
+#define FLSP_CLR_FUNCTORS_HH
 
-#include "flsp/unstructured/io/definition_base.hh"
-#include "flsp/unstructured/util/common.hh"
+#include "../io/base.hh"
+#include "../util/common.hh"
 
 /// \cond core
-namespace flsp::unstructured::clr {
+namespace flsp::clr {
 /// \addtogroup mesh
 /// \{
 
@@ -533,7 +533,7 @@ private:
 }; // struct pack_field
 
 /// \}
-} // namespace flsp::unstructured::clr
+} // namespace flsp::clr
 /// \endcond
 
-#endif // FLSP_UNSTRUCTURED_CLR_CORE_FUNCTORS_HH
+#endif // FLSP_CLR_FUNCTORS_HH

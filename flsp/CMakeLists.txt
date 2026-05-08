@@ -1,9 +1,8 @@
 function(flsp_headers)
-  target_sources(FleCSI-SP INTERFACE FILE_SET public_headers TYPE HEADERS FILES ${ARGN})
+  target_sources(FleCSI-SP INTERFACE FILE_SET public_headers
+    TYPE HEADERS BASE_DIRS ${CMAKE_SOURCE_DIR} FILES ${ARGN})
 endfunction()
 
-flsp_headers(
-  unstructured.hh
-)
-
-add_subdirectory(unstructured)
+add_subdirectory(clr)
+add_subdirectory(io)
+add_subdirectory(util)

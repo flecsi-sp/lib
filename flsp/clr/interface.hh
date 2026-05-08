@@ -1,13 +1,13 @@
-#ifndef FLSP_TOPO_UNSTRUCTURED_CLR_COLORING_UTILS_HH
-#define FLSP_TOPO_UNSTRUCTURED_CLR_COLORING_UTILS_HH
+#ifndef FLSP_CLR_INTERFACE_HH
+#define FLSP_CLR_INTERFACE_HH
 
-#include "flsp/unstructured/clr/coloring_functors.hh"
-#include "flsp/unstructured/io/definition_base.hh"
-#include "flsp/unstructured/io/models.hh"
+#include "../io/base.hh"
+#include "../io/models.hh"
+#include "functors.hh"
 
 #include <flecsi/topo/unstructured/types.hh>
 
-namespace flsp::unstructured::clr {
+namespace flsp::clr {
 
 using coloring = flecsi::topo::unstructured_base::coloring;
 
@@ -1912,6 +1912,6 @@ convert_connectivity(
   } // for
 } // convert_connectivity
 
-} // namespace flsp::unstructured::clr
+} // namespace flsp::clr
 
-#endif // FLSP_TOPO_UNSTRUCTURED_CLR_COLORING_UTILS_HH
+#endif // FLSP_CLR_INTERFACE_HH

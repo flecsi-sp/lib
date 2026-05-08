@@ -1,12 +1,12 @@
-#ifndef FLSP_UNSTRUCTURED_UTIL_FACTORY_HH
-#define FLSP_UNSTRUCTURED_UTIL_FACTORY_HH
+#ifndef FLSP_UTIL_FACTORY_HH
+#define FLSP_UTIL_FACTORY_HH
 
 #include <flecsi/flog.hh>
 
 #include <map>
 #include <memory>
 
-namespace flsp::unstructured::util {
+namespace flsp::util {
 
 template<template<std::size_t> typename P,
   std::size_t D,
@@ -44,6 +44,6 @@ private:
   ~factory() {}
 }; // class factory
 
-} // namespace flsp::unstructured::util
+} // namespace flsp::util
 
-#endif // FLSP_UNSTRUCTURED_UTIL_FACTORY_HH
+#endif // FLSP_UTIL_FACTORY_HH

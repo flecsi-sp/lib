@@ -1,7 +1,7 @@
-#ifndef FLSP_UNSTRUCTURED_IO_SIMPLE_DEFINITION_HH
-#define FLSP_UNSTRUCTURED_IO_SIMPLE_DEFINITION_HH
+#ifndef FLSP_IO_SIMPLE_HH
+#define FLSP_IO_SIMPLE_HH
 
-#include "flsp/unstructured/io/definition_base.hh"
+#include "base.hh"
 
 #include <cstddef>
 #include <fstream>
@@ -9,7 +9,7 @@
 #include <type_traits>
 #include <vector>
 
-namespace flsp::unstructured::io {
+namespace flsp::io {
 
 template<template<std::size_t> typename P,
   std::size_t D,
@@ -62,8 +62,7 @@ struct simple_definition : definition_base<P, D> {
 
     std::string line;
     util::crs p2v;
-    for(auto p : r) {
-      (void)p;
+    for([[maybe_unused]] auto p : r) {
       std::getline(file_, line);
       std::istringstream iss(line);
       p2v.add_row(std::vector<size_t>(
@@ -79,8 +78,7 @@ struct simple_definition : definition_base<P, D> {
 
     std::string line;
     std::vector<util::point<D>> c;
-    for(auto v : r) {
-      (void)v;
+    for([[maybe_unused]] auto v : r) {
       std::getline(file_, line);
       std::istringstream iss(line);
       util::point<D> p;
@@ -123,6 +121,6 @@ simple_handler(const std::string & fname,
   } // if
 } // simple_handler
 
-} // namespace flsp::unstructured::io
+} // namespace flsp::io
 
-#endif // FLSP_UNSTRUCTURED_IO_SIMPLE_DEFINITION_HH
+#endif // FLSP_IO_SIMPLE_HH

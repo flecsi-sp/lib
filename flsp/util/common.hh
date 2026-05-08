@@ -1,5 +1,5 @@
-#ifndef FLSP_UNSTRUCTURED_UTIL_COMMON_HH
-#define FLSP_UNSTRUCTURED_UTIL_COMMON_HH
+#ifndef FLSP_UTIL_COMMON_HH
+#define FLSP_UTIL_COMMON_HH
 
 #include <flecsi/util/color_map.hh>
 #include <flecsi/util/common.hh>
@@ -10,7 +10,7 @@
 #include <type_traits>
 
 /// @cond core
-namespace flsp::unstructured {
+namespace flsp {
 
 // Import types from flecsi
 using flecsi::Color;
@@ -149,8 +149,8 @@ concatenate(std::vector<T> & v, Color total, MPI_Comm comm) {
 
 /// \}
 } // namespace util
-} // namespace flsp::unstructured
+} // namespace flsp
 
 /// @endcond
 
-#endif // FLSP_UNSTRUCTURED_UTIL_COMMON_HH
+#endif // FLSP_UTIL_COMMON_HH

@@ -1,9 +1,9 @@
 #include "mesh.hh"
 
-#include "flsp/unstructured/io/exodus_definition.hh"
-#include "flsp/unstructured/io/simple_definition.hh"
-#include "flsp/unstructured/io/types.hh"
-#include "flsp/unstructured/io/x3d_definition.hh"
+#include "../../io/exodus.hh"
+#include "../../io/simple.hh"
+#include "../../io/types.hh"
+#include "../../io/x3d.hh"
 
 #include <flecsi/util/mpi.hh>
 #include <flecsi/util/unit.hh>

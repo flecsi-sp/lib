@@ -1,11 +1,11 @@
-#ifndef FLSP_UNSTRUCTURED_IO_EXODUS_DEFINITION_HH
-#define FLSP_UNSTRUCTURED_IO_EXODUS_DEFINITION_HH
+#ifndef FLSP_IO_EXODUS_HH
+#define FLSP_IO_EXODUS_HH
 
 /**
  * Exodus definition adapted from implementation by Marc Charest.
  */
 
-#include "flsp/unstructured/io/definition_base.hh"
+#include "base.hh"
 
 #include <exodusII.h>
 
@@ -13,7 +13,7 @@
 #include <memory>
 #include <vector>
 
-namespace flsp::unstructured::io {
+namespace flsp::io {
 
 namespace detail {
 
@@ -857,6 +857,6 @@ exodus_handler(const std::string & fname,
   } // if
 }
 
-} // namespace flsp::unstructured::io
+} // namespace flsp::io
 
-#endif // FLSP_UNSTRUCTURED_IO_EXODUS_DEFINITION_HH
+#endif // FLSP_IO_EXODUS_HH

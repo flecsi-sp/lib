@@ -1,7 +1,7 @@
-#ifndef FLSP_UNSTRUCTURED_IO_DEFINITION_BASE_HH
-#define FLSP_UNSTRUCTURED_IO_DEFINITION_BASE_HH
+#ifndef FLSP_IO_BASE_HH
+#define FLSP_IO_BASE_HH
 
-#include "flsp/unstructured/util/common.hh"
+#include "../util/common.hh"
 
 #include <flecsi/topo/unstructured/types.hh>
 #include <flecsi/util/array_ref.hh>
@@ -11,7 +11,7 @@
 #include <tuple>
 #include <vector>
 
-namespace flsp::unstructured::io {
+namespace flsp::io {
 
 template<template<std::size_t> typename P,
   std::size_t D,
@@ -32,6 +32,7 @@ struct face_info {
     return stream;
   } // operator<<
 };
+
 // Use this to see ids without ones' complement.
 struct debug_face_info : face_info {
   debug_face_info(face_info const & fi) : face_info(fi) {}
@@ -116,7 +117,7 @@ struct undefined_definition : definition_base<P, D> {
   }
 }; // struct undefined_definition
 
-} // namespace flsp::unstructured::io
+} // namespace flsp::io
 
 namespace flecsi::util::serial {
 template<class T>
@@ -142,8 +143,8 @@ struct traits<std::optional<T>, std::enable_if_t<!bit_copyable_v<T>>> {
 };
 
 template<>
-struct traits<flsp::unstructured::io::face_info> {
-  using type = flsp::unstructured::io::face_info;
+struct traits<flsp::io::face_info> {
+  using type = flsp::io::face_info;
   template<class P>
   static void put(P & p, const type & fi) {
     serial::put(p, fi.c2f, fi.f2v, fi.p2m);
@@ -155,4 +156,4 @@ struct traits<flsp::unstructured::io::face_info> {
 };
 } // namespace flecsi::util::serial
 
-#endif // FLSP_UNSTRUCTURED_IO_DEFINITION_BASE_HH
+#endif // FLSP_IO_BASE_HH

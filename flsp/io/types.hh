@@ -1,18 +1,18 @@
-#ifndef FLSP_TOPO_UNSTRUCTURED_IO_TYPES_HH
-#define FLSP_TOPO_UNSTRUCTURED_IO_TYPES_HH
+#ifndef FLSP_IO_TYPES_HH
+#define FLSP_IO_TYPES_HH
 
-#include "flsp/unstructured/io/definition_base.hh"
-#include "flsp/unstructured/util/factory.hh"
+#include "../util/factory.hh"
+#include "base.hh"
 
 #include <mpi.h>
 
 #include <optional>
 
-namespace flsp::unstructured::io {
+namespace flsp::io {
 
 // Define the I/O factory type.
 template<template<std::size_t> typename EK, std::size_t D>
-using io_factory = flsp::unstructured::util::factory<EK,
+using io_factory = flsp::util::factory<EK,
   D /* dimensionality */,
   definition_base<EK, D> /* return type */,
   std::string /* key type */,
@@ -63,6 +63,6 @@ make_definition(std::string const & filename,
     std::move(comm));
 } // make_definition
 
-} // namespace flsp::unstructured::io
+} // namespace flsp::io
 
-#endif // FLSP_TOPO_UNSTRUCTURED_IO_TYPES_HH
+#endif // FLSP_IO_TYPES_HH

@@ -1,9 +1,7 @@
-#ifndef FLSP_UNSTRUCTURED_IO_X3D_DEFINITION_H
-#define FLSP_UNSTRUCTURED_IO_X3D_DEFINITION_H
+#ifndef FLSP_IO_X3D_HH
+#define FLSP_IO_X3D_HH
 
-#include "flsp/unstructured/io/definition_base.hh"
-#include "flsp/unstructured/io/types.hh"
-#include "flsp/unstructured/util/common.hh"
+#include "base.hh"
 
 #include <flecsi/flog.hh>
 #include <flecsi/util/common.hh>
@@ -16,7 +14,7 @@
 #include <string>
 #include <utility>
 
-namespace flsp::unstructured::io {
+namespace flsp::io {
 
 static void
 assert_str(std::string_view expect, std::string_view got) {
@@ -649,6 +647,6 @@ x3d_handler(const std::string & fname,
   }
 } // x3d_handler
 
-} // namespace flsp::unstructured::io
+} // namespace flsp::io
 
-#endif // FLSP_UNSTRUCTURED_IO_X3D_DEFINITION_H
+#endif // FLSP_IO_X3D_HH
