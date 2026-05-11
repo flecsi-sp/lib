@@ -38,18 +38,19 @@ class FlecsiSp(CMakePackage):
     # Dependnencies
     ############################################################################
 
-    depends_on("c", type="build")
-    depends_on("cxx", type="build")
+    depends_on("c")
+    depends_on("cxx")
 
     depends_on("flecsi@2.4.0:")
 
     depends_on("exodusii", when="+exodusii")
 
-    depends_on("py-sphinx", when="+documentation", type="build")
-    depends_on("py-sphinx-rtd-theme", when="+documentation", type="build")
-    depends_on("doxygen", when="+documentation", type="build")
-    depends_on("graphviz", when="+documentation", type="build")
-    depends_on("llvm@18", when="+format", type="build")
+    depends_on("py-sphinx", when="+documentation")
+    depends_on("py-sphinx-rtd-theme", when="+documentation")
+    depends_on("py-sphinxcontrib-tikz", when="+documentation")
+    depends_on("doxygen", when="+documentation")
+    depends_on("graphviz", when="+documentation")
+    depends_on("llvm@18", when="+format")
     depends_on("parmetis@4.0.3:")
     depends_on("zoltan+parmetis+mpi", when="+zoltan")
 

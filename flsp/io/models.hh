@@ -3,7 +3,9 @@
 
 #include "../util/common.hh"
 
+#include <algorithm>
 #include <cstddef>
+#include <set>
 
 namespace flsp::io {
 
@@ -298,15 +300,40 @@ template<template<std::size_t> typename P,
 auto
 create_cell_entities(std::tuple<util::gid, util::id, util::id> const & cid,
   util::crs const & c2v,
-  std::map<typename P<D>::index_space, util::crs> const &,
-  const std::optional<util::crs> &,
-  const std::optional<std::map<util::gid, util::id>> &)
+  std::map<typename P<D>::index_space, util::crs> const & aux,
+  const std::optional<util::crs> & i2d,
+  const std::optional<std::map<util::gid, util::id>> & ig2l)
   -> std::enable_if_t<D == 3 && IS == P<D>::edges,
     std::pair<util::crs, std::map<typename P<D>::index_space, util::crs>>> {
   auto [gid, id, cfaid] = cid;
   auto const & vertices = c2v[id];
   util::crs entities;
   std::map<typename P<D>::index_space, util::crs> a2a;
+
+  if(aux.count(P<D>::faces)) {
+    flog_assert(i2d.has_value(), "face definitions are required");
+    flog_assert(ig2l.has_value(), "face global-to-local map is required");
+
+    std::set<std::pair<util::gid, util::gid>> edges;
+    for(auto f : aux.at(P<D>::faces)[cfaid]) {
+      const auto flid = ig2l->at(util::get_id(f));
+      auto const & face = (*i2d)[flid];
+      flog_assert(face.size() >= 3, "invalid polyhedron face");
+
+      for(std::size_t v{0}; v < face.size(); ++v) {
+        const auto v0 = face[v];
+        const auto v1 = face[(v + 1) % face.size()];
+        flog_assert(v0 != v1, "degenerate polyhedron edge");
+        edges.emplace(std::min(v0, v1), std::max(v0, v1));
+      } // for
+    } // for
+
+    for(auto [v0, v1] : edges) {
+      entities.add_row({v0, v1});
+    } // for
+
+    return std::make_pair(std::move(entities), std::move(a2a));
+  } // if
 
   switch(shape{vertices.size()}) {
     case shape::tet4:

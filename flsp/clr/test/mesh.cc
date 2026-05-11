@@ -3,15 +3,71 @@
 #include "../../io/exodus.hh"
 #include "../../io/simple.hh"
 #include "../../io/types.hh"
+#include "../../io/vtk.hh"
 #include "../../io/x3d.hh"
 
 #include <flecsi/util/mpi.hh>
 #include <flecsi/util/unit.hh>
 
+#include <map>
+#include <optional>
+#include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 using namespace unit;
+
+int
+polyhedron_edge_test(flecsi::scheduler &) {
+  UNIT("POLYHEDRON EDGES") {
+    util::crs c2v;
+    c2v.add_row({0, 1, 2, 3, 4});
+
+    util::crs c2f;
+    c2f.add_row({0, 1, 2, 3, 4});
+    std::map<policy<3>::index_space, util::crs> auxiliaries;
+    auxiliaries.try_emplace(policy<3>::faces, std::move(c2f));
+
+    std::optional<util::crs> f2v{std::in_place};
+    f2v->add_row({0, 1, 2, 3});
+    f2v->add_row({0, 4, 1});
+    f2v->add_row({1, 4, 2});
+    f2v->add_row({2, 4, 3});
+    f2v->add_row({3, 4, 0});
+
+    std::optional<std::map<util::gid, util::id>> fg2l{std::in_place};
+    for(util::id f{0}; f < 5; ++f) {
+      fg2l->try_emplace(f, f);
+    } // for
+
+    auto [edges, auxiliary_connectivity] =
+      io::create_cell_entities<policy, 3, policy<3>::edges>(
+        std::make_tuple(util::gid{0}, util::id{0}, util::id{0}),
+        c2v,
+        auxiliaries,
+        f2v,
+        fg2l);
+
+    std::set<std::pair<util::gid, util::gid>> actual;
+    for(auto const & edge : edges) {
+      EXPECT_EQ(edge.size(), std::size_t{2});
+      actual.emplace(edge[0], edge[1]);
+    } // for
+
+    EXPECT_EQ(edges.size(), std::size_t{8});
+    EXPECT_EQ(actual.size(), std::size_t{8});
+    EXPECT_TRUE(actual.count({0, 1}));
+    EXPECT_TRUE(actual.count({0, 3}));
+    EXPECT_TRUE(actual.count({0, 4}));
+    EXPECT_TRUE(actual.count({1, 2}));
+    EXPECT_TRUE(actual.count({1, 4}));
+    EXPECT_TRUE(actual.count({2, 3}));
+    EXPECT_TRUE(actual.count({2, 4}));
+    EXPECT_TRUE(actual.count({3, 4}));
+    EXPECT_TRUE(auxiliary_connectivity.empty());
+  };
+} // polyhedron_edge_test
 
 template<std::size_t D>
 int
@@ -32,7 +88,8 @@ mesh_initialization_test(flecsi::scheduler & sch) {
       bndfiles.push_back("mesh2d-8x8.bnd2");
     }
     else /* D == 3 */ {
-      filename = "mesh3d-8x8x8.exo";
+      // filename = "mesh3d-8x8x8-poly.vtu";
+      filename = "mesh3d-irregular-poly.vtu";
     } // if
 
     typename mesh<D>::user_data user_data;
@@ -47,6 +104,7 @@ mesh_initialization_test(flecsi::scheduler & sch) {
 int
 mesh_initialization(flecsi::scheduler & sch) {
   UNIT() {
+    EXPECT_EQ(polyhedron_edge_test(sch), 0);
     EXPECT_EQ(mesh_initialization_test<1>(sch), 0);
     EXPECT_EQ(mesh_initialization_test<2>(sch), 0);
     EXPECT_EQ(mesh_initialization_test<3>(sch), 0);
@@ -72,6 +130,16 @@ const inline bool register_x3d_1d =
 const inline bool register_x3d_2d =
   io::io_factory<policy, 3>::instance().register_type("x3d",
     io::x3d_handler<policy, 3>);
+
+const inline bool register_vtu_1d =
+  io::io_factory<policy, 1>::instance().register_type("vtu",
+    io::vtk_handler<policy, 1>);
+const inline bool register_vtu_2d =
+  io::io_factory<policy, 2>::instance().register_type("vtu",
+    io::vtk_handler<policy, 2>);
+const inline bool register_vtu_3d =
+  io::io_factory<policy, 3>::instance().register_type("vtu",
+    io::vtk_handler<policy, 3>);
 
 const inline bool register_exodusii_1d =
   io::io_factory<policy, 1>::instance().register_type("exo",

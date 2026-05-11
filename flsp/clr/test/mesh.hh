@@ -402,7 +402,7 @@ struct mesh
 
         std::swap(li2d, finfo->f2v);
         lcn.emplace(std::move(lc2i), std::move(li2d));
-      } // if
+      }
 
       /*------------------------------------------------------------------------*
         Mapping variables for whatever auxiliaries are created.
@@ -434,6 +434,9 @@ struct mesh
        *------------------------------------------------------------------------*/
 
       if constexpr(D == 3) {
+        auto face_definitions = std::make_optional(std::move(i2d));
+        auto face_g2l = std::make_optional(std::move(ig2l));
+
         auto [c2e, e2d, ea2a, el2g, eg2l, e_pcdata] =
           clr::add_auxiliaries<policy, D, policy<D>::edges>(pem,
             cfa,
@@ -451,7 +454,9 @@ struct mesh
             auxmap,
             std::nullopt,
             cell_pcdata,
-            vertex_pcdata);
+            vertex_pcdata,
+            face_definitions,
+            face_g2l);
 
         auxmap.try_emplace(index_space::edges, c2e);
         other_pcdata.emplace(index_space::edges, e_pcdata);

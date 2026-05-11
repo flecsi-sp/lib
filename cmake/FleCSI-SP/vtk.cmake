@@ -1,0 +1,10 @@
+option(ENABLE_VTK "Build with VTK Support" ON)
+mark_as_advanced(ENABLE_VTK)
+
+macro(flecsi_sp_enable_vtk target)
+  find_package(VTK COMPONENTS CommonCore IOXML FiltersExtraction REQUIRED)
+  find_package(pugixml REQUIRED)
+  message(STATUS "Found VTK: ${VTK_LIBRARIES}")
+  message(STATUS "Found pugixml: ${pugixml_VERSION}")
+  target_link_libraries(${target} INTERFACE ${VTK_LIBRARIES} pugixml::pugixml)
+endmacro()
