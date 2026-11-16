@@ -145,11 +145,12 @@ color(const flecsi::util::offsets & dist,
     flecsi::util::mpi::comm::split(comm, part.empty() ? MPI_UNDEFINED : 0);
 
   if(sub) {
+    MPI_Comm c = sub;
     idx_t parmetis_colors = colors;
     // clang-format off
     int result = ParMETIS_V3_PartKway(&vtxdist[0], &xadj[0], &adjncy[0],
         nullptr, nullptr, &wgtflag, &numflag, &ncon, &parmetis_colors, &tpwgts[0],
-        ubvec.data(), options, &edgecut, part.data(), &sub.c);
+        ubvec.data(), options, &edgecut, part.data(), &c);
     // clang-format on
 
     flog_assert(result == METIS_OK, "ParMETIS_V3_PartKway returned " << result);

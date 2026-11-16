@@ -11,6 +11,41 @@ namespace flsp::clr {
 
 using coloring = flecsi::topo::unstructured_base::coloring;
 
+/// Entities owned by this color
+inline auto
+owned(const flecsi::topo::unstructured_base::index_color & ic) {
+  std::vector<util::id> ownd;
+  const std::set<util::id> ghst = ic.ghosts();
+
+  for(util::id e = 0; e < ic.entities; ++e) {
+    if(!ghst.count(e)) {
+      ownd.push_back(e);
+    }
+  }
+  return ownd;
+}
+
+/// Entities that are ghosts on another color.
+inline auto
+shared(const flecsi::topo::unstructured_base::index_color & ic) {
+  std::set<util::id> shr;
+  for(const auto & p : ic.peers) {
+    shr.insert(p.second.shared.begin(), p.second.shared.end());
+  }
+  return shr;
+}
+
+/// The subset of \c owned that are not ghosts on any other color.
+inline auto
+exclusive(const flecsi::topo::unstructured_base::index_color & ic) {
+  const auto ss = shared(ic);
+  std::vector<util::id> ex;
+  for(const auto o : owned(ic))
+    if(!ss.count(o))
+      ex.push_back(o);
+  return ex;
+}
+
 struct process_primary_color_data {
   std::vector<util::gid> all;
   std::map<util::gid, util::id> offsets;
@@ -850,7 +885,7 @@ close_vertices(util::equal_map const & vem,
         } // for
       }
 
-      for(auto lid : primary.exclusive()) {
+      for(auto lid : exclusive(primary)) {
         auto egid = primary_pcd.all[lid];
 
         for(auto v : c2v[cm2p.at(egid)]) {
@@ -1888,7 +1923,7 @@ convert_connectivity(
 
       if constexpr(IS == P<D>::sides) {
         auto face_view = flecsi::util::transform_view(a2a.at(P<D>::faces)[alid],
-          [&](util::gid g) { return face_pcd.g2l()(g); });
+          [&](util::gid g) { return face_pcd.g2l()(util::get_id(g)); });
 
         vertices.emplace_back(view[0]);
         vertices.emplace_back(view[1]);
