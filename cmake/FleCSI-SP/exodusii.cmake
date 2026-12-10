@@ -1,3 +1,6 @@
+option(ENABLE_EXODUSII "Build with ExodusII Support" ON)
+mark_as_advanced(ENABLE_EXODUSII)
+
 macro(flecsi_sp_enable_exodusii target)
   find_package(EXODUSII REQUIRED)
   message(STATUS "Found EXODUSII: ${EXODUSII_INCLUDE_DIR}")

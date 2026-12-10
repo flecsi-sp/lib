@@ -162,12 +162,12 @@ if(ENABLE_LIBRARY)
   # Define options and includes.
   #----------------------------------------------------------------------------#
 
-  option(ENABLE_EXODUSII "Build with ExodusII Support" ON)
   option(ENABLE_X3D "Build with X3D Support" ON)
   option(ENABLE_ZOLTAN "Enable domain decomposition with Zoltan" OFF)
 
   include(GNUInstallDirs)
   include(FleCSI-SP/exodusii)
+  include(FleCSI-SP/vtk)
 
   #----------------------------------------------------------------------------#
   # Add library.
@@ -195,6 +195,9 @@ if(ENABLE_LIBRARY)
 
   if(ENABLE_EXODUSII)
     flecsi_sp_enable_exodusii(FleCSI-SP)
+  endif()
+  if(ENABLE_VTK)
+    flecsi_sp_enable_vtk(FleCSI-SP)
   endif()
 
   if(ENABLE_WARNINGS)
@@ -365,6 +368,7 @@ if(NOT ENABLE_SANITY_BUILD)
   flecsi_summary_option("ENABLE_UNIT_TESTS" "${ENABLE_UNIT_TESTS}" "")
   string(APPEND _summary "\n")
   flecsi_summary_option("ENABLE_X3D" "${ENABLE_X3D}" "")
+  flecsi_summary_option("ENABLE_VTK" "${ENABLE_VTK}" "")
   flecsi_summary_option("ENABLE_EXODUSII" "${ENABLE_EXODUSII}" "")
   flecsi_summary_option("ENABLE_ZOLTAN" "${ENABLE_ZOLTAN}" "")
   string(APPEND _summary "\n")
