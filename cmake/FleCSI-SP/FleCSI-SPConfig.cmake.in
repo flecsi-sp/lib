@@ -30,6 +30,12 @@ if(@FleCSI_SP_ENABLE_ZOLTAN@)
 endif()
 set(PARMETIS_TEST_RUNS ${preserve_PMT})
 
+if(FLECSI_SP_ENABLE_VTK)
+  include(CMakeFindDependencyMacro)
+  find_dependency(VTK CONFIG COMPONENTS CommonCore IOXML FiltersExtraction)
+  find_dependency(pugixml CONFIG)
+endif()
+
 #------------------------------------------------------------------------------#
 # FleCSI-SP library dependencies (contains definitions for IMPORTED targets)
 #------------------------------------------------------------------------------#
