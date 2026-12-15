@@ -258,6 +258,7 @@ if(ENABLE_LIBRARY)
   
   install(
     FILES ${CMAKE_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/FleCSI-SPConfig.cmake
+          ${PROJECT_SOURCE_DIR}/cmake/FleCSI-SP/vtk.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/FleCSI-SP
   )
 
